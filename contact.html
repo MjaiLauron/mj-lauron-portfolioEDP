@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Contact information and an interactive map of places around Manolo Fortich."
+    >
+
+    <title>Contact | MJ S. Lauron</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    >
+
+    <!-- Leaflet Map CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin=""
+    >
+
+    <!-- Leaflet Map JavaScript -->
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""
+    ></script>
+
+    <!-- Main JavaScript -->
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Background Effects -->
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <!-- Header / Navigation -->
+    <header class="site-header">
+
+        <nav class="navbar container" aria-label="Main navigation">
+
+            <a class="logo" href="home.html">
+                mejaiii~<span>.</span>
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menu-toggle"
+                aria-label="Open navigation"
+                aria-expanded="false"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="nav-links">
+
+                <li>
+                    <a class="nav-link" href="home.html">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a class="nav-link" href="portfolio.html">
+                        Portfolio
+                    </a>
+                </li>
+
+                <li>
+                    <a class="nav-link active contact-link" href="contact.html">
+                        Contact
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- Main Content -->
+    
+<main class="contact-page">
+
+    <section class="contact-section">
+
+        <!-- Left side: Contact Information -->
+        <div class="contact-info">
+
+            <span class="section-label">GET IN TOUCH</span>
+
+            <h1>Let's connect and talk!</h1>
+
+            <p class="contact-description">
+                Have a question, project idea, or just want to say hello?
+                I'd love to hear from you.
+            </p>
+
+            <div class="contact-detail">
+                <div class="contact-icon">✉</div>
+
+                <div>
+                    <h3>Email</h3>
+                    <p>mjsitonlauron8@gmail.com</p>
+                </div>
+            </div>
+
+            <div class="contact-detail">
+                <div class="contact-icon">🎓</div>
+
+                <div>
+                    <h3>Education</h3>
+                    <p>Northern Bukidnon State College</p>
+                </div>
+            </div>
+
+            <div class="contact-detail">
+                <div class="contact-icon">📍</div>
+
+                <div>
+                    <h3>Location</h3>
+                    <p>Manolo Fortich, Bukidnon</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right side: Contact Form -->
+        <div class="contact-form-container">
+
+            <h2>Send me a message</h2>
+
+            <form id="contactForm">
+
+                <div class="form-group">
+                    <label for="fullName">Full name *</label>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        name="fullName"
+                        placeholder="Enter your name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email address *</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject *</label>
+
+                    <select id="subject" name="subject" required>
+                        <option value="">Choose a subject</option>
+                        <option value="Project Inquiry">Project Inquiry</option>
+                        <option value="Collaboration">Collaboration</option>
+                        <option value="General Question">General Question</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message *</label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        placeholder="Write your message..."
+                        rows="6"
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="send-button">
+                    Send Message →
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
+       
+<!-- Interactive Map Section -->
+<section class="section container" style="padding-top: 60px;">
+
+    <div class="section-heading reveal">
+
+        <p class="eyebrow">15 LOCATION MARKERS</p>
+
+        <h2>
+            Places around
+            <span class="gradient-text">Manolo Fortich.</span>
+        </h2>
+
+    </div>
+
+    <div class="map-layout">
+
+        <!-- Interactive Map -->
+        <div
+            id="contact-map"
+            role="application"
+            aria-label="Interactive map of selected places in Manolo Fortich"
+        ></div>
+
+        <!-- Map Location List -->
+        <aside class="map-card">
+
+            <h3>Map locations</h3>
+
+            <ol class="location-list">
+
+                <li><strong>01.</strong> Home </li>
+                <li><strong>02.</strong> Northern Bukidnon State College</li>
+                <li><strong>03.</strong> Jollibee Manolo Fortich</li>
+                <li><strong>04.</strong> Seventh-Day Adventist Church</li>
+                <li><strong>05.</strong> Prince HyperMart</li>
+                <li><strong>06.</strong> Mr. DIY Manolo Fortich</li>
+                <li><strong>07.</strong> Watsons Manolo Fortich</li>
+                <li><strong>08.</strong> Manolo Fortich Gymnasium</li>
+                <li><strong>09.</strong> Manolo Fortich Centennial Plaza</li>
+                <li><strong>10.</strong> Manolo Fortich National High School</li>
+                <li><strong>11.</strong> Manolo Fortich Central Elementary School</li>
+                <li><strong>12.</strong> Manolo Fortich Police Station</li>
+                <li><strong>13.</strong> Manolo Fortich Fire Station</li>
+                <li><strong>14.</strong> Villatuna Manolo Fortich</li>
+                <li><strong>15.</strong> Colours and Creations</li>
+
+            </ol>
+
+        </aside>
+
+    </div>
+
+</section>
+
+
+    <!-- Footer -->
+    <footer class="footer container site-footer">
+
+        <a class="logo" href="home.html">
+            mejaiii~<span>.</span>
+        </a>
+
+        <p>
+            onetwooneseven · <span id="year"></span>
+        </p>
+
+        <a
+            href="#"
+            class="back-top"
+            aria-label="Back to top"
+        >
+            ↑
+        </a>
+
+    </footer>
+
+</body>
+</html>
